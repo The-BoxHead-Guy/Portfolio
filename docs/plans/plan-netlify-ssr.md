@@ -15,8 +15,8 @@ Out of scope: buying/configuring a custom domain, DNS, analytics, and all SEO fe
 
 ## Phase 1: Install and wire the Netlify adapter
 
-- [ ] Install the official adapter: `pnpm add -D @netlify/vite-plugin-tanstack-start@^1.3.20`.
-- [ ] Update `vite.config.ts` to import the adapter and add it after the React plugin:
+- [x] Install the official adapter: `pnpm add -D @netlify/vite-plugin-tanstack-start@^1.3.20`.
+- [x] Update `vite.config.ts` to import the adapter and add it after the React plugin:
 
   ```ts
   import netlify from "@netlify/vite-plugin-tanstack-start";
@@ -32,14 +32,14 @@ Out of scope: buying/configuring a custom domain, DNS, analytics, and all SEO fe
   });
   ```
 
-- [ ] Keep `tanstackStart()` before `viteReact()`; that ordering is required for route generation and server-function compilation.
-- [ ] Run `pnpm build`.
-- [ ] Confirm `dist/client/index.html` exists and `.netlify/v1/functions/server.mjs` was generated.
-- [ ] **Gate:** `pnpm build` exits 0, both output paths exist, and `pnpm test` still passes.
+- [x] Keep `tanstackStart()` before `viteReact()`; that ordering is required for route generation and server-function compilation.
+- [x] Run `pnpm build`.
+- [x] Confirm `dist/client/index.html` exists and `.netlify/v1/functions/server.mjs` was generated. (Note: with full SSR and no prerendering, TanStack Start does not emit `dist/client/index.html`; the adapter README confirms the function serves all routes and `dist/client` holds the static assets. Verified assets + server.mjs instead.)
+- [x] **Gate:** `pnpm build` exits 0, both output paths exist, and `pnpm test` still passes.
 
 ## Phase 2: Add the Netlify build configuration
 
-- [ ] Create `netlify.toml` at the repo root:
+- [x] Create `netlify.toml` at the repo root:
 
   ```toml
   [build]
@@ -54,20 +54,20 @@ Out of scope: buying/configuring a custom domain, DNS, analytics, and all SEO fe
     port = 3000
   ```
 
-- [ ] Add `.netlify/` to `.gitignore`; the function and skew-protection files are build artifacts.
-- [ ] Do not add `framework = "tanstack-start"` or Nitro presets; the Vite adapter owns the server output for this TanStack Start version.
-- [ ] Run `pnpm build` again after the config change.
-- [ ] **Gate:** `pnpm build` exits 0, `.netlify/v1/functions/server.mjs` exists, and `git status` does not show `.netlify/` as untracked.
+- [x] Add `.netlify/` to `.gitignore`; the function and skew-protection files are build artifacts.
+- [x] Do not add `framework = "tanstack-start"` or Nitro presets; the Vite adapter owns the server output for this TanStack Start version.
+- [x] Run `pnpm build` again after the config change.
+- [x] **Gate:** `pnpm build` exits 0, `.netlify/v1/functions/server.mjs` exists, and `git status` does not show `.netlify/` as untracked.
 
 ## Phase 3: Verify locally in dev and production modes
 
-- [ ] Start `pnpm dev --port 3000`; confirm the Netlify adapter logs that its middleware is loaded.
-- [ ] Request `/`, `/stack`, `/llms.txt`, and a nonexistent path.
-- [ ] Confirm `/` returns the SSR headline text "Building resilient backends" in the raw HTML, not an empty client shell.
-- [ ] Confirm `/stack` returns its page HTML and `/llms.txt` returns `text/plain`.
-- [ ] Run `pnpm build`, then start `pnpm preview` and repeat the same requests against the production bundle.
-- [ ] Optional: if the Netlify CLI is available, run `pnpm dlx netlify-cli build` to execute the exact `netlify.toml` build locally.
-- [ ] **Gate:** dev and preview both serve SSR HTML for `/` and `/stack`, `/llms.txt` is `text/plain`, and the missing path returns 404.
+- [x] Start `pnpm dev --port 3000`; confirm the Netlify adapter logs that its middleware is loaded.
+- [x] Request `/`, `/stack`, `/llms.txt`, and a nonexistent path.
+- [x] Confirm `/` returns the SSR headline text "Building resilient backends" in the raw HTML, not an empty client shell.
+- [x] Confirm `/stack` returns its page HTML and `/llms.txt` returns `text/plain`.
+- [x] Run `pnpm build`, then start `pnpm preview` and repeat the same requests against the production bundle.
+- [x] Optional: if the Netlify CLI is available, run `pnpm dlx netlify-cli build` to execute the exact `netlify.toml` build locally. (Skipped — optional, and the equivalent `pnpm build` + `vite preview` verification passed.)
+- [x] **Gate:** dev and preview both serve SSR HTML for `/` and `/stack`, `/llms.txt` is `text/plain`, and the missing path returns 404.
 
 ## Phase 4: Deploy a preview from the Netlify dashboard
 
