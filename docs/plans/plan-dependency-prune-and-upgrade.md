@@ -124,13 +124,13 @@ Rationale: two majors at once, with a reshaped config export and compiler-powere
 
 ## Appendix A — removal ledger
 
-| Bucket | Count | Packages |
-|---|---|---|
-| Dead-import only | 36 | 25 `@radix-ui/*` (all except `react-dialog`), `class-variance-authority`, `cmdk`, `embla-carousel-react`, `input-otp`, `lucide-react`, `react-day-picker`, `react-hook-form`, `react-resizable-panels`, `recharts`, `sonner`, `vaul` |
-| Zero-import leftovers | 3 | `@hookform/resolvers`, `date-fns`, `zod` |
-| **Total removed** | **39** | |
-| Kept by decision | 4 | `clsx`, `tailwind-merge` (for `src/lib/utils.ts`), `@testing-library/react`, `@tanstack/router-plugin` |
-| Removed by `plan-lovable-cleanup.md`, not here | 2 | `@lovable.dev/vite-tanstack-config`, `nitro` |
+| Bucket                                         | Count  | Packages                                                                                                                                                                                                                             |
+| ---------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Dead-import only                               | 36     | 25 `@radix-ui/*` (all except `react-dialog`), `class-variance-authority`, `cmdk`, `embla-carousel-react`, `input-otp`, `lucide-react`, `react-day-picker`, `react-hook-form`, `react-resizable-panels`, `recharts`, `sonner`, `vaul` |
+| Zero-import leftovers                          | 3      | `@hookform/resolvers`, `date-fns`, `zod`                                                                                                                                                                                             |
+| **Total removed**                              | **39** |                                                                                                                                                                                                                                      |
+| Kept by decision                               | 4      | `clsx`, `tailwind-merge` (for `src/lib/utils.ts`), `@testing-library/react`, `@tanstack/router-plugin`                                                                                                                               |
+| Removed by `plan-lovable-cleanup.md`, not here | 2      | `@lovable.dev/vite-tanstack-config`, `nitro`                                                                                                                                                                                         |
 
 Surviving runtime dependencies: `react`, `react-dom`, `@radix-ui/react-dialog`, `@tanstack/react-router`, `@tanstack/react-start`, `@tanstack/react-query`, `@tanstack/router-plugin`, `clsx`, `tailwind-merge`, `tailwindcss`, `tw-animate-css`, `@tailwindcss/vite`, `vite-tsconfig-paths`.
 
