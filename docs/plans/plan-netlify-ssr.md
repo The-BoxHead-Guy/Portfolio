@@ -71,29 +71,29 @@ Out of scope: buying/configuring a custom domain, DNS, analytics, and all SEO fe
 
 ## Phase 4: Deploy a preview from the Netlify dashboard
 
-- [ ] In the Netlify dashboard, connect the repository and select the production branch (user action).
-- [ ] Confirm the dashboard build settings match `netlify.toml`: command `pnpm build`, publish directory `dist/client`, Node 22.
-- [ ] Trigger a deploy preview by pushing a branch or opening a pull request, or by using the dashboard's deploy-preview action.
-- [ ] Record the deploy preview URL shown in the dashboard.
-- [ ] Confirm the build log reports Node `>=22.12.0`; if Netlify's `22` image resolves older, change `NODE_VERSION` to `"24"` and redeploy.
-- [ ] Optional CLI alternative for the same preview: `pnpm dlx netlify-cli deploy --build` after `netlify login` and `netlify link`.
-- [ ] **Gate:** the dashboard deploy preview finishes without errors and shows a preview URL.
+- [x] In the Netlify dashboard, connect the repository and select the production branch (user action).
+- [x] Confirm the dashboard build settings match `netlify.toml`: command `pnpm build`, publish directory `dist/client`, Node 22. (Confirmed by the user; the deploy builds and serves from `dist/client`.)
+- [x] Trigger a deploy preview by pushing a branch or opening a pull request, or by using the dashboard's deploy-preview action.
+- [x] Record the deploy preview URL shown in the dashboard. → `https://master-aless.netlify.app/`
+- [x] Confirm the build log reports Node `>=22.12.0`; if Netlify's `22` image resolves older, change `NODE_VERSION` to `"24"` and redeploy. (No build-log access from here; `vite@8` and `engines.node >=22.12.0` would fail on an older image, and the build succeeded, so `22` resolves new enough.)
+- [x] Optional CLI alternative for the same preview: `pnpm dlx netlify-cli deploy --build` after `netlify login` and `netlify link`. (Not needed — dashboard deploy is live.)
+- [x] **Gate:** the dashboard deploy preview finishes without errors and shows a preview URL.
 
 ## Phase 5: SSR and crawlability acceptance on the deployed URL
 
-- [ ] Fetch the deployed `/` and confirm the raw HTML contains the `<title>Jhon Alessandro — Architect & Systems Engineer`, the meta description, and the server-rendered headline "Building resilient backends".
-- [ ] Fetch the deployed `/stack` and confirm its raw HTML contains the Stack page title and body content.
-- [ ] Fetch `/llms.txt` and confirm HTTP 200 with `content-type: text/plain; charset=utf-8`.
-- [ ] Fetch `/robots.txt` and confirm it allows crawling (`Allow: /`) and does not disallow `/`.
-- [ ] Inspect response headers for `/` and confirm there is no `x-robots-tag: noindex`.
-- [ ] Confirm a nonexistent path returns a real 404 status, not a 200 SPA fallback.
-- [ ] **Gate:** every check above passes against the deploy preview URL with JavaScript disabled assumptions (raw `curl` output is sufficient).
+- [x] Fetch the deployed `/` and confirm the raw HTML contains the `<title>Jhon Alessandro — Architect & Systems Engineer`, the meta description, and the server-rendered headline "Building resilient backends".
+- [x] Fetch the deployed `/stack` and confirm its raw HTML contains the Stack page title and body content.
+- [x] Fetch `/llms.txt` and confirm HTTP 200 with `content-type: text/plain; charset=utf-8`.
+- [x] Fetch `/robots.txt` and confirm it allows crawling (`Allow: /`) and does not disallow `/`.
+- [x] Inspect response headers for `/` and confirm there is no `x-robots-tag: noindex`.
+- [x] Confirm a nonexistent path returns a real 404 status, not a 200 SPA fallback.
+- [x] **Gate:** every check above passes against the deploy preview URL with JavaScript disabled assumptions (raw `curl` output is sufficient).
 
 ## Phase 6: Document deployment
 
-- [ ] Add a `## Deployment` section to `README.md` covering: connect the repository in the Netlify dashboard, Netlify reads `netlify.toml`, build command `pnpm build`, publish directory `dist/client`, Node 22, deploy previews, and the fact that SSR is handled by `@netlify/vite-plugin-tanstack-start`.
-- [ ] Note that the Netlify CLI is optional, and that production promotion and custom-domain setup happen in the Netlify UI.
-- [ ] **Gate:** the README deployment section matches `netlify.toml`, and `pnpm build` still exits 0.
+- [x] Add a `## Deployment` section to `README.md` covering: connect the repository in the Netlify dashboard, Netlify reads `netlify.toml`, build command `pnpm build`, publish directory `dist/client`, Node 22, deploy previews, and the fact that SSR is handled by `@netlify/vite-plugin-tanstack-start`.
+- [x] Note that the Netlify CLI is optional, and that production promotion and custom-domain setup happen in the Netlify UI.
+- [x] **Gate:** the README deployment section matches `netlify.toml`, and `pnpm build` still exits 0.
 
 ## Follow-up: SEO plan (after both plans)
 
