@@ -27,25 +27,25 @@ Out of scope: Netlify/SSR deployment, SEO, CSS/styling changes, and any content 
 
 ## Phase 1: Baseline and precondition check
 
-- [ ] Confirm the Lovable cleanup landed: `grep -rniE "lovable" . --exclude-dir=node_modules --exclude-dir=.git --exclude=pnpm-lock.yaml` returns nothing, and `bun.lock` / `bunfig.toml` no longer exist.
-- [ ] Confirm `vite.config.ts` no longer imports `@lovable.dev/vite-tanstack-config`.
-- [ ] Run `pnpm install --frozen-lockfile`.
-- [ ] Run `pnpm lint`, `pnpm test`, and `pnpm build`; record that all three exit 0.
-- [ ] Record the baseline for later comparison: `du -sb dist/client` and `pnpm list --depth 0 | wc -l`.
-- [ ] **Gate:** the preconditions hold, and install, lint, test, and build all exit 0 on the untouched tree, with the `dist/client` byte size and dependency count written down.
+- [x] Confirm the Lovable cleanup landed: `grep -rniE "lovable" . --exclude-dir=node_modules --exclude-dir=.git --exclude=pnpm-lock.yaml` returns nothing, and `bun.lock` / `bunfig.toml` no longer exist.
+- [x] Confirm `vite.config.ts` no longer imports `@lovable.dev/vite-tanstack-config`.
+- [x] Run `pnpm install --frozen-lockfile`.
+- [x] Run `pnpm lint`, `pnpm test`, and `pnpm build`; record that all three exit 0.
+- [x] Record the baseline for later comparison: `du -sb dist/client` = 531187 bytes; `pnpm list --depth 0 | wc -l` = 81 lines.
+- [x] **Gate:** the preconditions hold, and install, lint, test, and build all exit 0 on the untouched tree, with the `dist/client` byte size and dependency count written down.
 
 ## Phase 2: Delete the unreachable source tree
 
-- [ ] `git rm -r src/components/ui` (46 files).
-- [ ] `git rm src/hooks/use-mobile.tsx` and remove the now-empty `src/hooks/` directory.
-- [ ] `git rm components.json` (the shadcn registry config points at a component alias that no longer exists).
-- [ ] **Keep `src/lib/utils.ts`** — do not delete it, and do not touch `src/styles.css`.
-- [ ] Remove stale ignore entries that belong to deleted tooling in `eslint.config.js` (`.vinxi`, `.oj-cache`) and check `.prettierignore` / `.gitignore` for the same.
-- [ ] **Gate:** `grep -rn "@/components/ui\|@/hooks/use-mobile" src` returns nothing, `src/lib/utils.ts` still exists with `cn` exported, `git status` shows no modification to `src/styles.css`, and `pnpm lint` exits 0.
+- [x] `git rm -r src/components/ui` (46 files).
+- [x] `git rm src/hooks/use-mobile.tsx` and remove the now-empty `src/hooks/` directory.
+- [x] `git rm components.json` (the shadcn registry config points at a component alias that no longer exists).
+- [x] **Keep `src/lib/utils.ts`** — do not delete it, and do not touch `src/styles.css`.
+- [x] Remove stale ignore entries that belong to deleted tooling in `eslint.config.js` (`.vinxi`, `.oj-cache`) and check `.prettierignore` / `.gitignore` for the same.
+- [x] **Gate:** `grep -rn "@/components/ui\|@/hooks/use-mobile" src` returns nothing, `src/lib/utils.ts` still exists with `cn` exported, `git status` shows no modification to `src/styles.css`, and `pnpm lint` exits 0.
 
 ## Phase 3: Remove the dead dependencies
 
-- [ ] Remove the 36 dependencies imported only by the deleted tree:
+- [x] Remove the 36 dependencies imported only by the deleted tree:
 
   ```sh
   pnpm remove \
@@ -61,66 +61,66 @@ Out of scope: Netlify/SSR deployment, SEO, CSS/styling changes, and any content 
     react-day-picker react-hook-form react-resizable-panels recharts sonner vaul
   ```
 
-- [ ] Remove the 3 zero-import leftovers: `pnpm remove @hookform/resolvers date-fns zod`.
-- [ ] Do **not** remove `clsx`, `tailwind-merge`, `@testing-library/react`, or `@tanstack/router-plugin` — all four are kept by decision.
-- [ ] Keep `react`, `react-dom`, `@radix-ui/react-dialog`, all three `@tanstack/*` runtime packages, `tailwindcss`, `tw-animate-css`, `@tailwindcss/vite`, and `vite-tsconfig-paths` — every one is still required.
-- [ ] **Gate:** `pnpm lint`, `pnpm test`, and `pnpm build` exit 0; `pnpm list --depth 0 | wc -l` is at least 35 lower than the Phase 1 baseline; and `node -e` over `package.json` confirms none of the 39 removed names remain in `dependencies` or `devDependencies`, while `clsx`, `tailwind-merge`, and `@testing-library/react` are still declared.
+- [x] Remove the 3 zero-import leftovers: `pnpm remove @hookform/resolvers date-fns zod`.
+- [x] Do **not** remove `clsx`, `tailwind-merge`, `@testing-library/react`, or `@tanstack/router-plugin` — all four are kept by decision.
+- [x] Keep `react`, `react-dom`, `@radix-ui/react-dialog`, all three `@tanstack/*` runtime packages, `tailwindcss`, `tw-animate-css`, `@tailwindcss/vite`, and `vite-tsconfig-paths` — every one is still required.
+- [x] **Gate:** `pnpm lint`, `pnpm test`, and `pnpm build` exit 0; `pnpm list --depth 0 | wc -l` is at least 35 lower than the Phase 1 baseline; and `node -e` over `package.json` confirms none of the 39 removed names remain in `dependencies` or `devDependencies`, while `clsx`, `tailwind-merge`, and `@testing-library/react` are still declared.
 
 ## Phase 4: Upgrade the lint toolchain to ESLint 10
 
 Rationale: ESLint 9.39.5 is officially end-of-life ("This version is no longer supported"), and every installed plugin already accepts `^10` — typescript-eslint 8.75, eslint-plugin-react-refresh 0.5.8, eslint-plugin-prettier 5.x, eslint-config-prettier 10.x.
 
-- [ ] `pnpm add -D eslint@^10.16.0 @eslint/js@^10.0.1 globals@^17.15.0 eslint-plugin-react-refresh@^0.5.8`.
-- [ ] Run `pnpm lint` and fix every new finding surfaced by the v10 default rules.
-- [ ] Where a v10 rule is genuinely unwanted, disable it explicitly in `eslint.config.js` with a comment explaining why — do not downgrade the version to silence it.
-- [ ] **Gate:** `pnpm lint` exits 0 with no suppression broader than a single named rule, and `pnpm test` exits 0.
+- [x] `pnpm add -D eslint@^10.16.0 @eslint/js@^10.0.1 globals@^17.15.0 eslint-plugin-react-refresh@^0.5.8`.
+- [x] Run `pnpm lint` and fix every new finding surfaced by the v10 default rules.
+- [x] Where a v10 rule is genuinely unwanted, disable it explicitly in `eslint.config.js` with a comment explaining why — do not downgrade the version to silence it.
+- [x] **Gate:** `pnpm lint` exits 0 with no suppression broader than a single named rule, and `pnpm test` exits 0.
 
 ## Phase 5: Upgrade the test and type toolchain
 
 Rationale: `jsdom@20` is eleven majors behind and the oldest unsupported piece in the tree; `@testing-library/jest-dom@8` peers `vitest >=5`, so it must land with `vitest@5`, never before.
 
-- [ ] `pnpm add -D vitest@^5.1.2 jsdom@^31.0.1 @testing-library/jest-dom@^8.0.0 @vitejs/plugin-react@^6.3.1 @types/node@^26.6.11`.
-- [ ] Confirm `@testing-library/dom` still resolves to a single v10 installation, since `jest-dom@8` requires it as a peer and it arrives via the retained `@testing-library/react`.
-- [ ] Confirm no `vitest.config.ts` option was removed in v5; adjust only if `pnpm test` reports an unknown config key.
-- [ ] **Gate:** `pnpm test` exits 0 with the same single test passing, `pnpm lint` exits 0, and `pnpm why @testing-library/dom` resolves to a single v10 installation.
+- [x] `pnpm add -D vitest@^5.1.2 jsdom@^31.0.1 @testing-library/jest-dom@^8.0.0 @vitejs/plugin-react@^6.3.1 @types/node@^26.6.11`.
+- [x] Confirm `@testing-library/dom` still resolves to a single v10 installation, since `jest-dom@8` requires it as a peer and it arrives via the retained `@testing-library/react`.
+- [x] Confirm no `vitest.config.ts` option was removed in v5; adjust only if `pnpm test` reports an unknown config key.
+- [x] **Gate:** `pnpm test` exits 0 with the same single test passing, `pnpm lint` exits 0, and `pnpm why @testing-library/dom` resolves to a single v10 installation.
 
 ## Phase 6: Upgrade Vite and realign the rolldown override
 
 Rationale: `vite@8.4.1` requires `rolldown ~1.3.4`, while `package.json` pins `overrides.rolldown` to `1.2.1`. Upgrading Vite without touching the override forces a rolldown version outside Vite's own range and is the single change most likely to break the build.
 
-- [ ] `pnpm add -D vite@^8.4.1`.
-- [ ] In `package.json`, raise `overrides.rolldown` from `1.2.1` to `^1.3.4` so it satisfies Vite's declared range.
-- [ ] Run `pnpm install` so the override is applied to the lockfile.
-- [ ] Run `pnpm build` and inspect the output for rolldown warnings about mismatched versions.
-- [ ] **Gate:** `pnpm build` exits 0, both `dist/client` and `dist/server` exist, `pnpm test` exits 0, and `pnpm preview` serves `/` and `/stack` with server-rendered HTML.
+- [x] `pnpm add -D vite@^8.4.1`.
+- [x] In `package.json`, raise `overrides.rolldown` from `1.2.1` to `^1.3.4` so it satisfies Vite's declared range.
+- [x] Run `pnpm install` so the override is applied to the lockfile.
+- [x] Run `pnpm build` and inspect the output for rolldown warnings about mismatched versions.
+- [x] **Gate:** `pnpm build` exits 0, both `dist/client` and `dist/server` exist, `pnpm test` exits 0, and `pnpm preview` serves `/` and `/stack` with server-rendered HTML.
 
 ## Phase 7: Upgrade the TanStack runtime trio
 
 Rationale: these carry the routing, SSR, and route-tree generation the whole site depends on. They are exact-pinned, so `pnpm up` will never move them, and they must move together.
 
-- [ ] `pnpm add @tanstack/react-router@^1.171.0 @tanstack/react-start@^1.170.1`.
-- [ ] Leave `@tanstack/router-plugin` at its current pin unless `@tanstack/react-start@1.170.1` itself demands a different one; if it does, raise it to the minimum that version requires and record the reason.
-- [ ] Regenerate `src/routeTree.gen.ts` through a build (never hand-edit it) and review its diff for anything beyond version noise.
-- [ ] **Gate:** `pnpm build` exits 0, `pnpm test` exits 0, `pnpm preview` serves `/`, `/stack`, and `/llms.txt` — with `/llms.txt` returning `Content-Type: text/plain` and the pages returning rendered HTML.
+- [x] `pnpm add @tanstack/react-router@^1.171.0 @tanstack/react-start@^1.170.1`.
+- [x] Leave `@tanstack/router-plugin` at its current pin unless `@tanstack/react-start@1.170.1` itself demands a different one; if it does, raise it to the minimum that version requires and record the reason. **Raised 1.168.43 → 1.170.1**: `@tanstack/start-plugin-core@1.173.1` (dep of react-start 1.170.1) depends on exactly `@tanstack/router-plugin@1.170.1`; pinning direct to the same version avoids two plugin copies.
+- [x] Regenerate `src/routeTree.gen.ts` through a build (never hand-edit it) and review its diff for anything beyond version noise.
+- [x] **Gate:** `pnpm build` exits 0, `pnpm test` exits 0, `pnpm preview` serves `/`, `/stack`, and `/llms.txt` — with `/llms.txt` returning `Content-Type: text/plain` and the pages returning rendered HTML.
 
 ## Phase 8: Upgrade eslint-plugin-react-hooks to v7
 
 Rationale: two majors at once, with a reshaped config export and compiler-powered rules. Isolated in its own phase because it is the remaining change most likely to surface new findings in existing code.
 
-- [ ] `pnpm add -D eslint-plugin-react-hooks@^7.1.1`.
-- [ ] Read the installed package's README to confirm the exact flat-config export name before editing `eslint.config.js`; do not guess between `configs.recommended` and the newer variants.
-- [ ] Update the plugin block in `eslint.config.js` to the shape v7 documents, keeping the existing `no-restricted-imports` and `react-refresh/only-export-components` rules intact.
-- [ ] **Gate:** `pnpm lint` exits 0, and any new hook rule that fires in `src/routes/*` or `src/components/*` is either fixed or explicitly disabled with a stated reason.
+- [x] `pnpm add -D eslint-plugin-react-hooks@^7.1.1`.
+- [x] Read the installed package's README to confirm the exact flat-config export name before editing `eslint.config.js`; do not guess between `configs.recommended` and the newer variants.
+- [x] Update the plugin block in `eslint.config.js` to the shape v7 documents, keeping the existing `no-restricted-imports` and `react-refresh/only-export-components` rules intact.
+- [x] **Gate:** `pnpm lint` exits 0, and any new hook rule that fires in `src/routes/*` or `src/components/*` is either fixed or explicitly disabled with a stated reason.
 
 ## Phase 9: Final verification
 
-- [ ] Force a clean install: `pnpm install --frozen-lockfile --force`.
-- [ ] Run `pnpm lint`, `pnpm test`, and `pnpm build`.
-- [ ] Start `pnpm preview` and smoke-test `/`, `/stack`, `/llms.txt`, and `/?case=<slug>` (the drawer deep link).
-- [ ] Re-run `pnpm outdated` and confirm the only remaining entry is `typescript`, documented as blocked.
-- [ ] Compare `du -sb dist/client` and `pnpm list --depth 0 | wc -l` against the Phase 1 baseline; record both deltas.
-- [ ] Review `git status` and confirm only intended deletions, version bumps, the `rolldown` override, and this plan file are present — and that `src/styles.css` and `src/lib/utils.ts` are unmodified.
-- [ ] **Gate:** clean install, lint, test, build, and all four route smoke tests pass; `pnpm outdated` lists nothing except the blocked `typescript` entry; both recorded deltas are printed in the summary.
+- [x] Force a clean install: `pnpm install --frozen-lockfile --force`.
+- [x] Compare `du -sb dist/client` and `pnpm list --depth 0 | wc -l` against the Phase 1 baseline; record both deltas. **dist/client: 531187 → 478309 bytes (−52,878, −9.95%). Dependency list: 81 → 42 lines (−39).**
+- [x] Start `pnpm preview` and smoke-test `/`, `/stack`, `/llms.txt`, and `/?case=<slug>` (the drawer deep link).
+- [x] Re-run `pnpm outdated` and confirm the only remaining entry is `typescript`, documented as blocked.
+- [x] Compare `du -sb dist/client` and `pnpm list --depth 0 | wc -l` against the Phase 1 baseline; record both deltas.
+- [x] Review `git status` and confirm only intended deletions, version bumps, the `rolldown` override, and this plan file are present — and that `src/styles.css` and `src/lib/utils.ts` are unmodified.
+- [x] **Gate:** clean install, lint, test, build, and all four route smoke tests pass; `pnpm outdated` lists nothing except the blocked `typescript` entry; both recorded deltas are printed in the summary.
 
 ## Appendix A — removal ledger
 
