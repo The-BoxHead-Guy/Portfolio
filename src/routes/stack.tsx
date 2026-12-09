@@ -5,9 +5,15 @@ export const Route = createFileRoute("/stack")({
   head: () => ({
     meta: [
       { title: "Stack — Jhon Alessandro" },
-      { name: "description", content: "Core competencies across backend, frontend, data and infrastructure." },
+      {
+        name: "description",
+        content: "Core competencies across backend, frontend, data and infrastructure.",
+      },
       { property: "og:title", content: "Stack — Jhon Alessandro" },
-      { property: "og:description", content: "Core competencies across backend, frontend, data and infrastructure." },
+      {
+        property: "og:description",
+        content: "Core competencies across backend, frontend, data and infrastructure.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -39,12 +45,18 @@ function StackPage() {
               </div>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-1 text-[13px] leading-[1.65] sm:grid-cols-2 md:col-span-6">
                 {row.items.map((it) => (
-                  <li key={it} className="border-b border-border py-2">{it}</li>
+                  <li key={it} className="border-b border-border py-2">
+                    {it}
+                  </li>
                 ))}
               </ul>
             </div>
           ))}
-          <Link to="/" hash="work" className="mt-8 inline-block text-[12.5px] text-muted-foreground transition-colors hover:text-accent">
+          <Link
+            to="/"
+            hash="work"
+            className="mt-8 inline-block text-[12.5px] text-muted-foreground transition-colors hover:text-accent"
+          >
             [← back to case studies]
           </Link>
         </div>

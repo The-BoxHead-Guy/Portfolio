@@ -78,27 +78,27 @@
 
 :root {
   --radius: 6px;
-  --background: oklch(0.970 0.005 95.1);
-  --foreground: oklch(0.190 0.004 106.8);
-  --card: oklch(0.970 0.005 95.1);
-  --card-foreground: oklch(0.190 0.004 106.8);
-  --popover: oklch(0.970 0.005 95.1);
-  --popover-foreground: oklch(0.190 0.004 106.8);
-  --primary: oklch(0.190 0.004 106.8);
-  --primary-foreground: oklch(0.970 0.005 95.1);
+  --background: oklch(0.97 0.005 95.1);
+  --foreground: oklch(0.19 0.004 106.8);
+  --card: oklch(0.97 0.005 95.1);
+  --card-foreground: oklch(0.19 0.004 106.8);
+  --popover: oklch(0.97 0.005 95.1);
+  --popover-foreground: oklch(0.19 0.004 106.8);
+  --primary: oklch(0.19 0.004 106.8);
+  --primary-foreground: oklch(0.97 0.005 95.1);
   --secondary: oklch(0.939 0.008 98.9);
-  --secondary-foreground: oklch(0.190 0.004 106.8);
+  --secondary-foreground: oklch(0.19 0.004 106.8);
   --muted: oklch(0.939 0.008 98.9);
   --muted-foreground: oklch(0.534 0.011 93.7);
   --accent: oklch(0.582 0.186 34.4);
-  --accent-foreground: oklch(0.970 0.005 95.1);
+  --accent-foreground: oklch(0.97 0.005 95.1);
   --destructive: oklch(0.582 0.186 34.4);
-  --destructive-foreground: oklch(0.970 0.005 95.1);
+  --destructive-foreground: oklch(0.97 0.005 95.1);
   --border: oklch(0.885 0.013 91.5);
   --input: oklch(0.885 0.013 91.5);
   --ring: oklch(0.582 0.186 34.4);
   --term: oklch(0.199 0.004 106.7);
-  --term-foreground: oklch(0.928 0.010 93.6);
+  --term-foreground: oklch(0.928 0.01 93.6);
 }
 
 @layer base {
@@ -122,9 +122,13 @@
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 @utility cursor-blink {
   animation: blink 1.05s steps(1) infinite;
-  @media (prefers-reduced-motion: reduce) { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }

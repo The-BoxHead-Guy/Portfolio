@@ -11,15 +11,26 @@ export function SiteHeader() {
         <div className="flex flex-col gap-1 border-b border-border pt-3 pb-1 text-[12.5px] sm:gap-3 sm:py-6 md:flex-row md:items-center md:justify-between">
           <Link to="/" className="flex min-w-0 flex-wrap items-baseline gap-x-2">
             <span className="font-medium">Jhon Alessandro</span>
-            <span className="hidden text-muted-foreground min-[480px]:inline">— Architect &amp; Systems Engineer</span>
+            <span className="hidden text-muted-foreground min-[480px]:inline">
+              — Architect &amp; Systems Engineer
+            </span>
           </Link>
-          <nav aria-label="Main" className="-mx-2 flex flex-wrap sm:mx-0 sm:gap-x-6 [&>a]:px-2 [&>a]:py-2 sm:[&>a]:p-0">
-            <Link to="/" hash="work" className={navLink}>[work]</Link>
+          <nav
+            aria-label="Main"
+            className="-mx-2 flex flex-wrap sm:mx-0 sm:gap-x-6 [&>a]:px-2 [&>a]:py-2 sm:[&>a]:p-0"
+          >
+            <Link to="/" hash="work" className={navLink}>
+              [work]
+            </Link>
             <Link to="/stack" className={navLink} activeProps={{ className: "text-foreground" }}>
               [stack]
             </Link>
-            <a href="/llms.txt" className={navLink}>[/llms.txt]</a>
-            <Link to="/" hash="contact" className={navLink}>[contact]</Link>
+            <a href="/llms.txt" className={navLink}>
+              [/llms.txt]
+            </a>
+            <Link to="/" hash="contact" className={navLink}>
+              [contact]
+            </Link>
           </nav>
         </div>
       </div>

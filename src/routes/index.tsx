@@ -33,8 +33,7 @@ const label = "text-[11.5px] uppercase tracking-[0.14em] text-muted-foreground";
 function Index() {
   const { case: openSlug } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const open = (slug: string) =>
-    navigate({ to: ".", search: { case: slug }, resetScroll: false });
+  const open = (slug: string) => navigate({ to: ".", search: { case: slug }, resetScroll: false });
   const close = () => navigate({ to: ".", search: {}, resetScroll: false });
   const study = caseStudies.find((c) => c.slug === openSlug);
   const flagship = caseStudies.filter((c) => c.flagship);
@@ -49,8 +48,8 @@ function Index() {
         </h1>
         <p className="col-span-12 mt-0 max-w-[56ch] sm:mt-10 text-[13.5px] leading-[1.75] text-muted-foreground md:col-span-7 lg:col-span-5">
           Based in Venezuela. 3+ years engineering core systems at Sistemas SCAEM and
-          Dataemergencia. Focused on systems that cannot afford downtime when emergency
-          responders or enterprise teams depend on them.
+          Dataemergencia. Focused on systems that cannot afford downtime when emergency responders
+          or enterprise teams depend on them.
         </p>
       </section>
 
