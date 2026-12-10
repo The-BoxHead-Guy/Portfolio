@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CaseDrawer } from "@/components/case-drawer";
 import { caseStudies, EMAIL, llmsTxt, type CaseStudy } from "@/lib/portfolio";
+import { assetUrl, canonical } from "@/lib/site";
+import { homeGraph, serializeJsonLd } from "@/lib/structured-data";
 import { useCopy } from "@/lib/use-copy";
 
 export const Route = createFileRoute("/")({
@@ -22,8 +24,25 @@ export const Route = createFileRoute("/")({
         content: "Resilient backends, multi-tenant SaaS and emergency response infrastructure.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonical("/") },
+      { property: "og:image", content: assetUrl("/og/home.png") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content:
+          "Jhon Alessandro portfolio: resilient backends, multi-tenant SaaS and emergency response systems.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: assetUrl("/og/home.png") },
+      {
+        name: "twitter:image:alt",
+        content:
+          "Jhon Alessandro portfolio: resilient backends, multi-tenant SaaS and emergency response systems.",
+      },
     ],
+    links: [{ rel: "canonical", href: canonical("/") }],
+    scripts: [{ type: "application/ld+json", children: serializeJsonLd(homeGraph()) }],
   }),
   component: Index,
 });
