@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { stackMatrix } from "@/lib/portfolio";
+import { assetUrl, canonical } from "@/lib/site";
+import { serializeJsonLd, stackGraph } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/stack")({
   head: () => ({
@@ -15,8 +17,25 @@ export const Route = createFileRoute("/stack")({
         content: "Core competencies across backend, frontend, data and infrastructure.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: canonical("/stack") },
+      { property: "og:image", content: assetUrl("/og/stack.png") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content:
+          "Jhon Alessandro technical stack by layer: backend, frontend, data and infrastructure.",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: assetUrl("/og/stack.png") },
+      {
+        name: "twitter:image:alt",
+        content:
+          "Jhon Alessandro technical stack by layer: backend, frontend, data and infrastructure.",
+      },
     ],
+    links: [{ rel: "canonical", href: canonical("/stack") }],
+    scripts: [{ type: "application/ld+json", children: serializeJsonLd(stackGraph()) }],
   }),
   component: StackPage,
 });
