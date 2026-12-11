@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://master-aless.netlify.app/sitemap.xml
+Sitemap: https://masteraless.com/sitemap.xml

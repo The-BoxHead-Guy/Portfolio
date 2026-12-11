@@ -22,7 +22,7 @@ describe("site origin", () => {
   it("strips a trailing slash from the configured origin", () => {
     expect(resolveSiteUrl("https://example.test/")).toBe("https://example.test");
     expect(resolveSiteUrl("https://example.test///")).toBe("https://example.test");
-    expect(resolveSiteUrl(undefined)).toBe("https://master-aless.netlify.app");
+    expect(resolveSiteUrl(undefined)).toBe("https://masteraless.com");
   });
 
   it("lets a VITE_SITE_URL override win", async () => {

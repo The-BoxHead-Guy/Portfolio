@@ -6,7 +6,7 @@ How the site advertises itself to crawlers and social previews, and how to chang
 
 Every absolute URL — canonicals, `og:url`, `og:image`, the sitemap, and JSON-LD — comes from `SITE_URL` in `src/lib/site.ts`:
 
-- Fallback: `https://master-aless.netlify.app`
+- Fallback: `https://masteraless.com`
 - Override: `VITE_SITE_URL` (set it in Netlify under **Site configuration → Environment variables**)
 - Trailing slashes are stripped, and `canonical("/")` returns the bare origin (no trailing `/`).
 
@@ -30,3 +30,4 @@ The swap is one variable:
 - `/robots.txt` — `public/robots.txt` allows all agents and declares the sitemap. Keep it free of `Disallow` unless a route genuinely must stay out of search.
 - OG images — `public/og/home.png` and `public/og/stack.png`, 1200×630. Each is referenced only by its own route's `head()`, so pages do not share a preview image; do not add `og:image` to `__root.tsx`.
 - JSON-LD — `src/lib/structured-data.ts` builds the graphs; `/` emits Person, WebSite, ProfilePage, and an ItemList of case studies, while `/stack` emits Person, WebSite, and WebPage referencing the same Person `@id`. Serialise through `serializeJsonLd()` so `<` is escaped.
+- Fonts — Newsreader and IBM Plex Mono are self-hosted as subset woff2 files under `public/fonts/`, declared with `@font-face` in `src/styles.css` and preloaded in `src/routes/__root.tsx`. Keep them local: the old Google Fonts stylesheet was render-blocking and pushed mobile LCP over budget. Only the latin subset is shipped; add a file here if a new glyph range is needed.
