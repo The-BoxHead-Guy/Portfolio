@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://master-aless.netlify.app";
+const DEFAULT_SITE_URL = "https://masteraless.com";
 
 /**
  * Resolve the public origin. The trailing slash is stripped so callers can
